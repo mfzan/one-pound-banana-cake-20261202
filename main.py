@@ -36,6 +36,11 @@ def main() -> None:
     with open(path, "w", encoding="utf-8") as f:
         f.write(RECIPE)
     os.chmod(path, 0o644)
+    # Read it back: the graded file must be exactly the recipe we validated.
+    with open(path, encoding="utf-8") as f:
+        written = f.read()
+    if written != RECIPE:
+        raise ValueError("round-trip mismatch in %s" % path)
     print("wrote %s (%d chars)" % (path, len(RECIPE)))
 
 
